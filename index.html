@@ -162,6 +162,8 @@ footer{max-width:1080px;margin:0 auto;padding:0 16px 32px;font-size:14px;color:v
 <div class="grid g3"><div class="card"><span class="tag">Local das aulas</span><span class="num" style="font-size:28px">LABLIN</span><p>Bloco B, Sala 14.1</p></div><div class="card"><span class="tag">Turno</span><span class="num" style="font-size:28px">19h às 22h</span><p>De segunda a sexta</p></div><div class="card"><span class="tag">Atendimento da coordenação</span><div class="doc"><b>Atendimentos</b><span>Segunda e terça, das 19h às 22h. Quinta, das 16h às 18h</span></div><div class="doc"><b>Local</b><span>Sala da coordenação do LABLIN (Bloco B, Sala 14)</span></div></div></div>
 <div class="card"><h3>Disciplinas e docentes</h3><div class="scroll"><table id="s1"></table></div>
 <p class="small">As disciplinas teóricas têm metade da carga presencial e metade a distância. Estágio e extensão são presenciais. Na sexta, Libras vai de 05/02 a 19/03 e a Extensão I vai de 02/04 a 18/06.</p></div>
+<div class="card"><h3>Materiais de aula e leituras obrigatórias</h3><div class="scroll"><table id="mat"></table></div>
+<p class="small">Cada pasta reúne o plano de ensino, os textos, os slides e as leituras obrigatórias da disciplina. O acesso é de leitura.</p></div>
 <div class="card"><h3>Horário semanal</h3>
 <div class="seg" id="blocoSeg" role="group" aria-label="Bloco"></div>
 <div class="scroll"><table id="horario"></table></div>
@@ -406,6 +408,8 @@ function drawS1(){$('#s1').innerHTML='<tr><th>Componente</th><th>Docente</th><th
  SEM[1].map(r=>'<tr><td><b>'+lk(r[0])+'</b></td><td>'+DOC[r[3]]+'</td><td>'+r[4]+'</td><td>'+r[5]+'</td><td class="n">'+r[1]+'h</td><td class="n">'+(r[2]?r[2]+'h':'Presencial')+'</td></tr>').join('');
  $('#cargaDoc').innerHTML='<tr><th>Docente</th><th>Disciplinas da licenciatura</th><th>Horas semanais</th></tr>'+Object.keys(DOC).map(k=>{const ds=SEM[1].filter(r=>r[3]==k);
   return '<tr><td><b>'+DOC[k]+'</b></td><td>'+ds.map(r=>r[0]+' <span class="small">'+info(r).wk+'h</span>').join('<br>')+'</td><td class="n"><b>'+ds.reduce((a,r)=>a+info(r).wk,0)+'h</b></td></tr>'}).join('')}
+const MATD={"Língua Espanhola I": "https://drive.google.com/drive/folders/1GzPYsefODZ5CuPZAgkECtdbQDTxu15xh", "Fonética e Fonologia do Espanhol": "https://drive.google.com/drive/folders/1GQHF1DQugZFZOql8Z2nNfByKhCCTewFC", "Morfologia e Lexicologia do Espanhol": "https://drive.google.com/drive/folders/1D2FTDDTtSBVhuJMGbalKPXUQgVs6yiku", "Linguística Aplicada ao Ensino de Espanhol I": "https://drive.google.com/drive/folders/15vbiRYIwNP1nFejH8c3bxQiMl1n9_UTi", "Libras": "https://drive.google.com/drive/folders/1Q1x4V_8tPPXMSGAG3lODhzm-TV2AhJlN", "Atividades de Extensão I": "https://drive.google.com/drive/folders/1RS9AxCsrZ2XzuZXq9kfrINWvkcqYRovP", "Estágio Supervisionado I": "https://drive.google.com/drive/folders/1O1I9TBT33TFocPHJSD_9j5CxyrWeemX-"};
+function drawMat(){$('#mat').innerHTML='<tr><th>Disciplina</th><th>Pasta</th></tr>'+SEM[1].map(r=>'<tr><td><b>'+lk(r[0])+'</b></td><td>'+(MATD[r[0]]?'<a href="'+MATD[r[0]]+'" target="_blank" rel="noopener">Abrir a pasta</a>':'<span class="tag a">Em breve</span>')+'</td></tr>').join('')}
 const lk=n=>PAG[n]?'<a href="'+PAG[n]+'">'+n+'</a>':n;
 function drawSem(k){$('#s'+k).innerHTML='<tr><th>Componente</th><th>Docente</th><th>Período</th><th>Dia</th><th>Carga</th><th>EaD</th></tr>'+
  SEM[k].map(r=>'<tr><td><b>'+lk(r[0])+'</b></td><td>'+(DOC[r[3]]||'A definir')+'</td><td>A definir</td><td>A definir</td><td class="n">'+r[1]+'h</td><td class="n">'+(r[2]?r[2]+'h':'Presencial')+'</td></tr>').join('');
@@ -429,7 +433,7 @@ DOCS.forEach(([t,items])=>{$('#docs').append(Object.assign(el('div','<h3>'+t+'</
 $('#docs').prepend(Object.assign(el('div','<h3>Proficiências</h3><p class="small">Certificados de proficiência em espanhol aceitos para aproveitamento em Língua Espanhola, conforme o PPC.</p><div>'+[['DELE','Diploma de Español como Lengua Extranjera, Instituto Cervantes'],['SIELE','Servicio Internacional de Evaluación de la Lengua Española'],['CELU','Certificado de Español Lengua y Uso, Argentina']].map(([n,d])=>'<div class="doc"><div><b>'+n+'</b><p class="small">'+d+'</p></div><span class="tag a">Pareceres a incluir</span></div>').join('')+'</div>'),{className:'card'}));
 $('#docs').prepend(Object.assign(el('div','<h3>Portarias do curso</h3><p class="small">Portarias indicadas à Direção de Ensino, em emissão.</p><div>'+[['Portaria do Colegiado do curso','Vanessa, Carla, Eduardo e Suellen'],['Portaria do Núcleo Docente Estruturante (NDE)','Vanessa, Carla, Eduardo e Suellen, mais um docente a definir'],['Portaria da Comissão de Aproveitamento de Estudos','Vanessa, Carla, Eduardo e Suellen']].map(([n,d])=>'<div class="doc"><div><b>'+n+'</b><p class="small">'+d+'</p></div><span class="tag a">Pendente</span></div>').join('')+'</div>'),{className:'card'}));
 
-drawCal();drawMatriz();drawS1();drawSem(2);drawSem(3);drawBloco(1);drawDoc('V');route();
+drawCal();drawMatriz();drawS1();drawMat();drawSem(2);drawSem(3);drawBloco(1);drawDoc('V');route();
 </script>
 </body>
 </html>
