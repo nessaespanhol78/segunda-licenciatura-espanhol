@@ -1,7 +1,7 @@
 {
   "id": "./?app=discente",
-  "name": "Segunda Licenciatura em Letras Espanhol, espaço das estudantes",
-  "short_name": "Estudantes",
+  "name": "Segunda Licenciatura em Letras Espanhol, Espaço Discente",
+  "short_name": "Espaço Discente",
   "description": "Portal das estudantes da Segunda Licenciatura em Letras Espanhol, IFB Campus Brasília.",
   "lang": "pt-BR",
   "start_url": "./",
