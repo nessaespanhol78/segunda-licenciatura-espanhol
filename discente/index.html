@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Segunda Licenciatura em Letras Espanhol, espaço dos estudantes</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* layout: barra superior fixa com navegação por abas, uma coluna de conteúdo de até 1080px, painéis em grade */
+:root{
+  --bg:#F2F5F4; --surface:#FFFFFF; --ink:#14262B; --muted:#55686D; --line:#D7DFDD;
+  --primary:#1E7A3A; --primary-soft:#DFEFE3; --accent:#F1BF00; --accent-soft:#FCF3CC; --alert:#AA151B; --alert-soft:#F7E1DD;
+  --display:"Bricolage Grotesque","Segoe UI",Arial,sans-serif; --body:"Source Sans 3","Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){color-scheme:dark;
+    --bg:#0E1A1D; --surface:#16272B; --ink:#E9F0EF; --muted:#9DB0B3; --line:#294045;
+    --primary:#6FCF8A; --primary-soft:#1C3A26; --accent:#F1BF00; --accent-soft:#3B3216; --alert:#F08A7C; --alert-soft:#40211D;}
+}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#0E1A1D; --surface:#16272B; --ink:#E9F0EF; --muted:#9DB0B3; --line:#294045;
+  --primary:#6FCF8A; --primary-soft:#1C3A26; --accent:#F1BF00; --accent-soft:#3B3216; --alert:#F08A7C; --alert-soft:#40211D;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(28px,4.5vw,42px)} h2{font-size:26px} h3{font-size:19px}
+p{margin:0}
+a{color:var(--primary)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:#123F24;border-bottom:3px solid #F1BF00}
+.bar{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#FFFFFF}
+.brand svg{width:44px;height:44px;flex:none}
+.brand b{font-family:var(--display);font-size:18px;display:block;line-height:1.1}
+.brand span{font-size:12px;letter-spacing:2px;color:#BFE5C8;font-weight:600}
+nav{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto}
+nav a{padding:8px 12px;border-radius:999px;text-decoration:none;color:#D6E6DA;font-weight:600;font-size:15px}
+nav a:hover{background:#1F5A36;color:#FFFFFF}
+nav a[aria-current="page"]{background:#F1BF00;color:#123F24}
+main{max-width:1080px;margin:0 auto;padding:28px 16px 64px;display:flex;flex-direction:column;gap:24px}
+.view{display:none;flex-direction:column;gap:24px} .view.on{display:flex}
+.lead{color:var(--muted);max-width:65ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.grid{display:grid;gap:16px} .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))} .g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.hero{background:#123F24;color:#fff;border-radius:18px;padding:30px;display:flex;flex-direction:column;gap:12px}
+.hero p{max-width:60ch;opacity:.92}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--primary-soft);color:var(--ink)}
+.tag.a{background:var(--accent-soft)} .tag.r{background:var(--alert-soft);color:var(--alert)}
+.hero .tag{background:var(--accent);color:#14262B;align-self:flex-start}
+.num{font-family:var(--display);font-size:34px;font-weight:700;color:var(--primary);line-height:1}
+.small{font-size:15px;color:var(--muted)}
+.tile{text-decoration:none;color:var(--ink);transition:border-color .15s} .tile:hover{border-color:var(--primary)}
+.tile h3::after{content:" \2192";color:var(--primary)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--line);background:var(--surface);padding:7px 14px;border-radius:999px;font-weight:600;font-size:15px}
+.seg button[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--surface)}
+/* calendário */
+.cal{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:16px}
+@media (max-width:760px){.cal{grid-template-columns:1fr}}
+.calhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.calhead button{border:1px solid var(--line);background:var(--surface);border-radius:10px;width:40px;height:40px;font-size:18px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.days .w{font-size:12px;font-weight:600;color:var(--muted);text-align:center;padding:4px 0}
+.d{aspect-ratio:1/1;min-height:44px;border:1px solid transparent;border-radius:10px;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-variant-numeric:tabular-nums;font-size:15px}
+.d.b1{background:var(--primary-soft)} .d.b2{background:var(--accent-soft)}
+.d.h{background:var(--alert-soft);color:var(--alert);font-weight:600}
+.d.sel{border-color:var(--ink);font-weight:700}
+.d i{width:6px;height:6px;border-radius:50%;background:var(--primary)} .d.h i{background:var(--alert)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+ul.clean{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ev{display:flex;gap:12px;align-items:baseline}
+.ev time{font-family:var(--display);font-weight:700;min-width:104px;font-variant-numeric:tabular-nums;color:var(--primary)}
+.ev button{background:none;border:0;padding:0;text-align:left;text-decoration:underline;text-decoration-color:var(--line)}
+/* docentes */
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.check input{margin-top:5px;accent-color:var(--primary);width:16px;height:16px}
+.avatar{width:46px;height:46px;border-radius:50%;background:var(--primary);color:var(--surface);display:grid;place-items:center;font-family:var(--display);font-weight:700;flex:none}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.doc{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+.doc:last-child{border-bottom:0}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.steps div{counter-increment:s;background:var(--bg);border-radius:12px;padding:14px;font-size:15px}
+.steps div::before{content:counter(s);display:block;font-family:var(--display);font-weight:700;font-size:24px;color:var(--primary)}
+footer{max-width:1080px;margin:0 auto;padding:0 16px 32px;font-size:14px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.drvs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.drv{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;text-decoration:none}.drv:hover{border-color:var(--primary)}
+.d.av{background:var(--accent-soft);font-weight:700}.d.av i{background:var(--ink)}.d.hoje{border-color:var(--primary)}.aviso{padding:12px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px}.aviso:last-child{border-bottom:0}.aviso.on{background:var(--accent-soft);margin:0 -12px;padding:12px}
+#v-ambientacao .doc{justify-content:flex-start;gap:14px}#v-ambientacao .doc b{min-width:54px}.steps div.now{outline:3px solid var(--primary);background:var(--primary-soft)}.steps div b{display:block;margin:2px 0 4px}.steps div small{display:block;color:var(--muted);font-size:13px;margin-top:6px}details.q{border-bottom:1px solid var(--line);padding:10px 0}details.q:last-child{border-bottom:0}details.q summary{cursor:pointer;font-weight:600}details.q p{margin:8px 0 0}.ifb{background:#fff;border-radius:10px;padding:5px 10px;display:flex;align-items:center;margin-left:auto}.ifb img{height:34px;width:auto;display:block}@media(max-width:560px){.bar{gap:10px 12px}.brand b{font-size:16px}.brand span{letter-spacing:1px}.brand svg{width:36px;height:36px}.ifb img{height:22px}.ifb{padding:4px 8px;margin-left:auto}}</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="#inicio">
+<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M26 40c9-15 21-15 34-5s25 10 34-5" fill="none" stroke="#AA151B" stroke-width="15"/><path d="M26 40c9-15 21-15 34-5s25 10 34-5" fill="none" stroke="#F1BF00" stroke-width="7"/><path d="M37 106V60M37 82c0-34 46-34 46 0v24" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linejoin="round"/></svg>
+<div><b>Segunda Licenciatura</b><span>LETRAS ESPANHOL</span></div></a>
+<a class="ifb" href="https://www.ifb.edu.br" target="_blank" rel="noopener" aria-label="Instituto Federal de Brasília"><img src="data:image/png;base64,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" alt="Instituto Federal de Brasília"></a>
+
+<nav id="nav" aria-label="Seções">
+<a href="#inicio">Início</a><a href="#avisos">Avisos</a><a href="#passos">Primeiros passos</a><a href="#ambientacao">Semana de Ambientação</a><a href="#semestre">Semestre 1/2027</a><a href="#calendario">Calendário</a><a href="#matriz">Matriz</a><a href="#docentes">Docentes</a><a href="#requerimentos">Requerimentos</a><a href="#documentos">Documentos</a><a href="#contatos">Contatos</a>
+</nav></div></header>
+<main>
+
+<section class="view" id="v-inicio">
+<div class="hero"><span class="tag">Espaço das estudantes e dos estudantes</span>
+<h1>Segunda Licenciatura em Letras Espanhol</h1>
+<p>Disciplinas, horários, calendário, requerimentos e contatos do curso.<br>IFB Campus Brasília.</p></div>
+<div class="grid g3">
+<div class="card"><span class="num">40</span><p>vagas anuais, turno noturno</p></div>
+<div class="card"><span class="num">1.200h</span><p>em três semestres</p></div>
+<div class="card"><span class="num">440h</span><p>a distância, no NEaD</p></div>
+<a class="card" href="#ambientacao" style="text-decoration:none;color:inherit"><span class="num">27/01</span><p>Semana de Ambientação, antes das aulas de 1º/02</p></a>
+</div>
+<div class="card" id="agora" hidden></div>
+<div class="card" id="avInicio" hidden></div>
+<div class="card"><h3>Buscar no portal</h3><input id="busca" type="search" placeholder="Disciplina, documento ou data" aria-label="Buscar no portal" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit"><ul class="clean" id="achados" aria-live="polite"></ul></div>
+<div class="card"><h3>Ingresso em 2027/1, Edital 47/2026</h3><p class="small">Inscrições de 23/11/2026 a 03/01/2027. São 40 vagas no turno noturno, com seleção por sorteio. Pode se inscrever quem tem licenciatura concluída na área de Linguagens. As datas da seleção e da matrícula estão no calendário.</p><div class="doc"><b>Edital em PDF</b><a href="https://www.ifb.edu.br/attachments/article/49182/Edital%2047.2026_Segunda%20Licenciatura%20em%20Letras%20-%20Espanhol%20_%20Sele%C3%A7%C3%A3o%202027-1.pdf" target="_blank" rel="noopener">Abrir</a></div><div class="doc"><b>Formulário de inscrição</b><a href="https://forms.gle/HKNEoi7MUwQhaS5k6" target="_blank" rel="noopener">Abrir</a></div><div class="doc"><b>Notícia no site do IFB</b><a href="https://www.ifb.edu.br/brasilia/49182-inscricoes-abertas-para-segunda-licenciatura-em-letras-espanhol" target="_blank" rel="noopener">Abrir</a></div></div>
+<div class="grid g2">
+<div class="card"><h3>Coordenação do curso</h3>
+<div class="row"><div class="avatar">VS</div><div><b>Profa. Dra. Vanessa Cristina da Silva</b><p class="small">Coordenadora</p></div></div>
+<div class="doc"><b>Atendimentos</b><span>Segunda e terça, das 19h às 22h. Quinta, das 16h às 18h</span></div><div class="doc"><b>Local</b><span>Sala da coordenação do LABLIN (Bloco B, Sala 14)</span></div>
+</div>
+<div class="card"><h3>Próximos marcos</h3><ul class="clean" id="prox"></ul><div class="seg" style="margin-top:12px"><button id="ics" type="button">Baixar datas do semestre (.ics)</button></div></div>
+</div>
+<div class="grid g3">
+<a class="card tile" href="#passos"><h3>Primeiros passos</h3><p class="small">Do sorteio à primeira aula, com as datas e as dúvidas mais comuns.</p></a>
+<a class="card tile" href="#ambientacao"><h3>Semana de Ambientação</h3><p class="small">Programação de 27 a 29 de janeiro e o cartaz.</p></a>
+<a class="card tile" href="#semestre"><h3>Semestre 1/2027</h3><p class="small">Disciplinas, docentes e horário da primeira turma.</p></a>
+<a class="card tile" href="#calendario"><h3>Calendário</h3><p class="small">Datas do semestre e a aula de cada dia.</p></a>
+<a class="card tile" href="#matriz"><h3>Matriz curricular</h3><p class="small">Os três semestres, com cargas e páginas das disciplinas.</p></a>
+<a class="card tile" href="#requerimentos"><h3>Requerimentos</h3><p class="small">Aproveitamento, proficiência, Libras e estágio.</p></a>
+<a class="card tile" href="#documentos"><h3>Documentos</h3><p class="small">Edital, normas e leis do curso.</p></a>
+<a class="card tile" href="#contatos"><h3>Contatos</h3><p class="small">Coordenação, Registro Acadêmico e assistência estudantil.</p></a>
+</div>
+</section>
+
+<section class="view" id="v-avisos">
+<div><h2>Avisos da coordenação</h2><p class="lead">Escolha um dia no calendário para ver os avisos daquela data. A barra ao lado traz todos os avisos, do mais recente ao mais antigo.</p></div>
+<div class="cal">
+<div class="card">
+<div class="calhead"><button id="aprev" aria-label="Mês anterior">&#8249;</button><h3 id="ames"></h3><button id="anext" aria-label="Próximo mês">&#8250;</button></div>
+<div class="days" id="adays"></div>
+<div class="legend"><span style="--c:var(--accent-soft)">Dia com aviso</span><span style="--c:var(--alert-soft)">Feriado</span></div>
+</div>
+<aside class="card" id="avLista" aria-live="polite" aria-label="Avisos"></aside>
+</div>
+</section>
+
+<section class="view" id="v-ambientacao">
+<div><h2>Semana de Ambientação</h2><p class="lead">De 27 a 29 de janeiro de 2027, das 19h às 22h, no Campus Brasília. As aulas do bloco 1 começam em 1º de fevereiro.</p></div>
+<div class="grid g3"><div class="card"><h3>27 de janeiro, Quarta-feira</h3><div class="doc"><b>19h</b><span>Recepção com coffee break</span></div><div class="doc"><b>19h30</b><span>Abertura com a direção e a coordenação</span></div><div class="doc"><b>19h50</b><span>Apresentação do curso pelos docentes</span></div><div class="doc"><b>21h</b><span>Conhecendo o campus: biblioteca, Registro Acadêmico e setores essenciais</span></div></div><div class="card"><h3>28 de janeiro, Quinta-feira</h3><div class="doc"><b>19h</b><span>Trajetórias e pesquisas dos docentes</span></div><div class="doc"><b>20h30</b><span>Coffee break</span></div><div class="doc"><b>20h50</b><span>Pesquisa e extensão no curso</span></div><div class="doc"><b>21h20</b><span>Mini oficina de NEaD e SUAP Ensino, no LABLIN</span></div></div><div class="card"><h3>29 de janeiro, Sexta-feira</h3><div class="doc"><b>19h</b><span>UnB: o mercado de trabalho</span></div><div class="doc"><b>19h30</b><span>Consejería de Educación da Embaixada da Espanha: o espanhol no mundo</span></div><div class="doc"><b>20h</b><span>APEDF, Associação de Professores de Espanhol do DF: o espanhol no DF</span></div><div class="doc"><b>20h30</b><span>Roda de conversa com egressos do IFB</span></div><div class="doc"><b>21h30</b><span>Coffee break de encerramento e confraternização</span></div></div></div>
+<p class="small">Programação prevista, sujeita à confirmação dos convidados. A coordenação informará o local e as salas de cada atividade.</p>
+<div class="card"><h3>Cartaz</h3><img src="cartaz-semana-ambientacao.png" alt="Cartaz da Semana de Ambientação, de 27 a 29 de janeiro de 2027" style="width:100%;max-width:520px;height:auto;border-radius:12px;display:block"></div>
+</section>
+
+<section class="view" id="v-passos">
+<div><h2>Primeiros passos</h2><p class="lead">O caminho do ingresso até as primeiras aulas, com as datas do Edital 47/2026. A etapa em andamento fica destacada.</p></div>
+<div class="steps" id="passos"></div>
+<div class="card"><h3>Perguntas frequentes</h3><div id="faq"></div></div>
+<p class="small">Não encontrou a resposta? Fale com a coordenação, pelo e-mail vanessa.silva@ifb.edu.br ou nos horários de atendimento da aba Contatos.</p>
+</section>
+
+<section class="view" id="v-calendario">
+<div><h2>Calendário 1/2027</h2><p class="lead">Selecione um dia para ver os eventos e a aula prevista. Os feriados seguem o calendário nacional e dependem de confirmação no calendário oficial do campus.</p></div>
+<div class="cal">
+<div class="card">
+<div class="calhead"><button id="prev" aria-label="Mês anterior">&#8249;</button><h3 id="mes"></h3><button id="next" aria-label="Próximo mês">&#8250;</button></div>
+<div class="days" id="days"></div>
+<div class="legend"><span style="--c:var(--primary-soft)">Bloco 1</span><span style="--c:var(--accent-soft)">Bloco 2</span><span style="--c:var(--alert-soft)">Feriado</span><span style="--c:var(--primary);">Evento</span></div>
+</div>
+<div class="card"><h3 id="diaT"></h3><div id="diaC" style="display:flex;flex-direction:column;gap:10px"></div></div>
+</div>
+<div class="card"><h3>Marcos do semestre</h3><ul class="clean" id="marcos"></ul></div>
+</section>
+
+<section class="view" id="v-semestre">
+<div><h2>Semestre 1/2027</h2></div>
+<div class="grid g3"><div class="card"><span class="tag">Local das aulas</span><span class="num" style="font-size:28px">LABLIN</span><p>Bloco B, Sala 14.1</p></div><div class="card"><span class="tag">Turno</span><span class="num" style="font-size:28px">19h às 22h</span><p>De segunda a sexta</p></div><div class="card"><span class="tag">Atendimento da coordenação</span><div class="doc"><b>Atendimentos</b><span>Segunda e terça, das 19h às 22h. Quinta, das 16h às 18h</span></div><div class="doc"><b>Local</b><span>Sala da coordenação do LABLIN (Bloco B, Sala 14)</span></div></div></div>
+<div class="card"><h3>Disciplinas e docentes</h3><div class="scroll"><table id="s1"></table></div>
+<p class="small">As disciplinas teóricas têm metade da carga presencial e metade a distância. Estágio e extensão são presenciais. Na sexta, Libras vai de 05/02 a 19/03 e a Extensão I vai de 02/04 a 18/06.</p></div>
+<div class="card"><h3>Salas no NEaD</h3><div class="scroll"><table id="nead"></table></div>
+<p class="small">Salas das disciplinas com carga a distância. Estágio e extensão são presenciais. Os endereços entram aqui conforme as salas forem criadas.</p></div>
+<div class="card"><h3>Materiais de aula e leituras obrigatórias</h3><div class="scroll"><table id="mat"></table></div>
+<p class="small">Cada pasta reúne o plano de ensino, os textos, os slides e as leituras obrigatórias da disciplina. O acesso é de leitura.</p></div>
+<div class="card"><h3>Horário semanal</h3>
+<div class="seg" id="blocoSeg" role="group" aria-label="Bloco"></div>
+<div class="scroll"><table id="horario"></table></div>
+<p class="small">Aulas das 19h às 22h, no LABLIN (Bloco B, Sala 14.1). Aos sábados, as atividades a distância ficam disponíveis no NEaD.</p></div>
+</section>
+
+<section class="view" id="v-matriz">
+<div><h2>Matriz curricular</h2><p class="lead">O curso tem 1.200 horas em três semestres, com 760h presenciais e 440h a distância, conforme o PPC aprovado pela Resolução 28/2026. Toque no nome da disciplina para ver ementa, cronograma e referências.</p></div>
+<div class="card"><div class="scroll"><table id="matriz"></table></div>
+<p class="small">* Língua Espanhola I, II e III e Estágio Supervisionado I, II e III são pré-requisitos em sequência. Núcleo II reúne os conhecimentos específicos, Núcleo III a extensão e Núcleo IV o estágio. A oferta dos semestres 2/2027 e 1/2028 depende da confirmação do calendário e da distribuição docente.</p></div>
+</section>
+
+<section class="view" id="v-docentes">
+<div><h2>Docentes</h2><p class="lead">Quem ministra cada disciplina. A distribuição de 2/2027 e 1/2028 é prevista e pode mudar.</p></div>
+<div class="grid g2" id="docCards"></div>
+</section>
+
+<section class="view" id="v-requerimentos">
+<div><h2>Requerimentos</h2><p class="lead">Pedidos feitos no início do curso, analisados de 01 a 05/02/2027.</p></div>
+<div class="grid g2">
+<div class="card"><span class="tag">Até 480h</span><h3>Aproveitamento de estudos</h3><p>Dispensa de disciplinas já cursadas em nível superior, com pelo menos 75% de equivalência em carga horária e conteúdo. O total aproveitado não passa de 40% do curso.</p><p class="small">Documentos. Histórico, matriz do curso de origem e ementas.</p></div>
+<div class="card"><span class="tag">DELE, SIELE, CELU</span><h3>Proficiência em espanhol</h3><p>Certificados internacionais válidos podem dispensar níveis de Língua Espanhola, conforme o nível obtido.</p><p class="small">Documentos. Certificado oficial com o nível.</p></div>
+<div class="card"><span class="tag">40h</span><h3>Dispensa de Libras</h3><p>Quem já cursou Libras na graduação anterior pode pedir a dispensa. Sem comprovação, a disciplina é cursada no IFB.</p><p class="small">Documentos. Histórico com Libras e ementa.</p></div>
+<div class="card"><span class="tag">100h</span><h3>Redução do estágio</h3><p>Quem comprova exercício no magistério pode pedir a redução de 100h do estágio, que incide sobre o Estágio Supervisionado I.</p><p class="small">Documentos. Comprovação de exercício no magistério.</p></div>
+</div>
+<div class="card"><h3>Como funciona</h3><div class="steps"><div><b>Pedido</b><br>Formulário preenchido na sala da coordenação, na semana dos pedidos</div><div><b>Análise preliminar</b><br>Feita pela comissão de aproveitamento</div><div><b>Resultado preliminar</b><br>Divulgado ao estudante</div></div><div class="grid g2" style="margin-top:12px"><div class="card" style="background:var(--bg)"><span class="tag">Concorda</span><p>Aguarda o parecer final</p></div><div class="card" style="background:var(--bg)"><span class="tag a">Não concorda</span><p>Recurso, análise do recurso e parecer final</p></div></div><div class="card" style="background:var(--bg);margin-top:12px"><span class="tag">Resultado final</span><p>Conforme o parecer, o estudante tem aproveitamento de disciplinas, dispensa da disciplina relacionada à proficiência ou aproveitamento de horas de estágio</p></div>
+<p class="small">Os formulários serão disponibilizados pela coordenação. Em caso de dúvida, procure o atendimento da coordenação.</p></div>
+</section>
+
+<section class="view" id="v-documentos">
+<div><h2>Documentos e normativas</h2></div>
+<div class="grid g2" id="docs"></div>
+</section>
+
+<section class="view" id="v-contatos">
+<div><h2>Contatos</h2></div>
+<div class="grid g2">
+<div class="card"><h3>Coordenação do curso</h3><div class="doc"><b>Coordenadora</b><span>Vanessa Cristina da Silva</span></div><div class="doc"><b>Atendimentos</b><span>Segunda e terça, das 19h às 22h. Quinta, das 16h às 18h</span></div><div class="doc"><b>E-mail</b><a href="mailto:vanessa.silva@ifb.edu.br">vanessa.silva@ifb.edu.br</a></div><div class="doc"><b>Local</b><span>Sala da coordenação do LABLIN (Bloco B, Sala 14)</span></div></div>
+<div class="card"><h3>Processo seletivo</h3><p class="small">Dúvidas sobre inscrição, reserva de vagas e recursos do Edital 47/2026.</p><div class="doc"><b>E-mail</b><span>processoseletivo.brasilia@ifb.edu.br</span></div></div>
+<div class="card"><h3>Registro Acadêmico</h3><p class="small">Matrícula, documentos e histórico escolar.</p><div class="doc"><b>Campus Brasília</b><span>SGAN 610, Módulos D, E, F e G, Asa Norte, telefone (61) 2193-8128</span></div></div>
+<div class="card"><h3>Assistência estudantil (CGAE)</h3><p class="small">Programas de permanência, como o estudo socioeconômico e o Auxílio Permanência, por chamada pública. Pergunte à CGAE como a turma pode participar dos editais.</p><div class="doc"><b>E-mail</b><span>cgae.permanencia@ifb.edu.br</span></div></div>
+<div class="card"><h3>Educação a distância</h3><p class="small">As atividades a distância acontecem no NEaD, com acesso informado na ambientação de 27 a 29/01/2027.</p></div>
+</div>
+</section>
+</main>
+<footer>Segunda Licenciatura em Letras Espanhol, IFB Campus Brasília. Informações sujeitas a confirmação oficial.</footer>
+
+<script>
+const $=s=>document.querySelector(s), el=(t,h)=>{const e=document.createElement(t);e.innerHTML=h;return e};
+const fmt=s=>s.slice(8)+'/'+s.slice(5,7);
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const B1=['2027-02-01','2027-04-09'], B2=['2027-04-12','2027-06-18'];
+const EV=[
+ {d:'2026-11-19',t:'Publicação do Edital 47/2026',x:'Seleção 2027/1, por sorteio.'},
+ {d:'2026-11-23',e:'2027-01-03',t:'Inscrições do processo seletivo',x:'Formulário on-line e documentação de reserva de vagas.'},
+ {d:'2027-01-04',t:'Análise das solicitações de reserva de vagas'},
+ {d:'2027-01-06',t:'Resultado preliminar da reserva de vagas',x:'A partir das 18h.'},
+ {d:'2027-01-07',t:'Prazo de recurso da reserva de vagas',x:'Até as 18h, pelo Anexo I enviado a processoseletivo.brasilia@ifb.edu.br.'},
+ {d:'2027-01-08',t:'Análise do recurso'},
+ {d:'2027-01-11',t:'Resultado final da reserva de vagas'},
+ {d:'2027-01-12',t:'Sorteio eletrônico',x:'Às 15h, no Registro Acadêmico. Aberto ao público.'},
+ {d:'2027-01-13',t:'Resultado do sorteio e convocação para matrícula'},
+ {d:'2027-01-15',e:'2027-01-18',t:'Matrícula em 1ª chamada',x:'Online, nos dias 15 e 18/01.'},
+ {d:'2027-01-20',t:'Demais chamadas, se necessário',x:'Podem ocorrer até 25% da carga horária do semestre.'},
+ {d:'2027-01-27',e:'2027-01-29',t:'Semana de Ambientação',x:'Apresentação do curso, conhecendo o campus e acesso ao NEaD. Programação na aba Ambientação.'},
+ {d:'2027-02-01',t:'Início das aulas do bloco 1'},
+ {d:'2027-02-01',e:'2027-02-05',t:'Análise dos requerimentos',x:'Aproveitamento, proficiência, Libras e redução do estágio.'},
+ {d:'2027-02-08',e:'2027-02-09',t:'Carnaval',h:1},
+ {d:'2027-03-26',t:'Sexta-feira Santa',h:1},
+ {d:'2027-04-09',t:'Fim do bloco 1'},
+ {d:'2027-04-12',t:'Início do bloco 2'},
+ {d:'2027-04-21',t:'Tiradentes e aniversário de Brasília',h:1},
+ {d:'2027-05-27',t:'Corpus Christi',h:1},
+ {d:'2027-06-18',t:'Fim do bloco 2'},
+ {d:'2027-06-23',t:'Término do semestre'}];
+const DOC={V:'Vanessa Cristina da Silva',E:'Eduardo Melo Rebouças',S:'Suellen Mayara Magalhães Feitosa',C:'Carla Mary Silva Eloy',N:'Núbia Flávia Oliveira Mendes'};
+const SEM={1:[
+ ['Língua Espanhola I',80,40,'C','Blocos 1 e 2','Quarta'],
+ ['Fonética e Fonologia do Espanhol',60,30,'E','Bloco 1','Segunda'],
+ ['Morfologia e Lexicologia do Espanhol',60,30,'E','Bloco 2','Segunda'],
+ ['Linguística Aplicada ao Ensino de Espanhol I',60,30,'S','Bloco 1','Terça'],
+ ['Libras',40,20,'N','Bloco 1','Sexta, de 05/02 a 19/03'],
+ ['Atividades de Extensão I',40,0,'V','Blocos 1 e 2','Sexta, de 02/04 a 18/06'],
+ ['Estágio Supervisionado I',60,0,'V','Blocos 1 e 2','Quinta']],
+2:[['Língua Espanhola II',80,40,'C'],['Morfossintaxe do Espanhol',60,30,'E'],['Panorama da Literatura Espanhola',60,30,'S'],['Linguística Aplicada ao Ensino de Espanhol II',60,30,'S'],['Atividades de Extensão II',40,0,'V'],['Estágio Supervisionado II',70,0,'V']],
+3:[['Língua Espanhola III',80,40,'C'],['Semântica e Pragmática do Espanhol',60,30,'C'],['Sociolinguística do Espanhol',60,30,'E'],['Panorama da Literatura Hispano-Americana',60,30,'S'],['Atividades de Extensão III',40,0,'V'],['Estágio Supervisionado III',70,0,'V'],['Trabalho de Conclusão de Curso',60,30,'V']]};
+const SL={1:'1/2027',2:'2/2027',3:'1/2028'};
+const NOTA={1:'Semestre 1/2027, com 400h.',2:'Semestre 2/2027, com 370h. Distribuição docente prevista, ainda sujeita a confirmação.',3:'Semestre 1/2028, com 430h. Distribuição docente prevista, ainda sujeita a confirmação.'};
+const LOCAL='LABLIN (Bloco B, Sala 14.1)';
+const ATEND={V:'Quinta, das 18h às 19h'};
+const WD=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+const GRADE={1:{1:'Fonética e Fonologia do Espanhol|E',2:'Linguística Aplicada ao Ensino de Espanhol I|S',3:'Língua Espanhola I|C',4:'Estágio Supervisionado I|V',5:'Libras (05/02 a 19/03) / Atividades de Extensão I (02/04 a 09/04)|N/V',6:'Atividades a distância no NEaD|'},
+             2:{1:'Morfologia e Lexicologia do Espanhol|E',2:'',3:'Língua Espanhola I|C',4:'Estágio Supervisionado I|V',5:'Atividades de Extensão I|V',6:'Atividades a distância no NEaD|'}};
+const EXC={'2027-04-02':'Atividades de Extensão I|V','2027-04-09':'Atividades de Extensão I|V'};
+['2027-02-05','2027-02-12','2027-02-19','2027-02-26','2027-03-05','2027-03-12','2027-03-19'].forEach(d=>EXC[d]='Libras|N');
+const NM=p=>p.split('/').map(k=>DOC[k]).join(' / ');
+
+const GDR='1WoIgSOh-yhAf-_DbW3HP1_9Zes6N1k_Z';
+const PAG={'Língua Espanhola II':'lingua-espanhola-2.html','Morfossintaxe do Espanhol':'morfossintaxe.html','Panorama da Literatura Espanhola':'literatura-espanhola.html','Linguística Aplicada ao Ensino de Espanhol II':'linguistica-aplicada-2.html','Atividades de Extensão II':'extensao-2.html','Estágio Supervisionado II':'estagio-2.html','Língua Espanhola III':'lingua-espanhola-3.html','Semântica e Pragmática do Espanhol':'semantica-pragmatica.html','Sociolinguística do Espanhol':'sociolinguistica.html','Panorama da Literatura Hispano-Americana':'literatura-hispano-americana.html','Atividades de Extensão III':'extensao-3.html','Estágio Supervisionado III':'estagio-3.html','Trabalho de Conclusão de Curso':'tcc.html','Estágio Supervisionado I':'estagio-1.html','Atividades de Extensão I':'extensao-1.html','Língua Espanhola I':'lingua-espanhola-1.html','Fonética e Fonologia do Espanhol':'fonetica-fonologia.html','Morfologia e Lexicologia do Espanhol':'morfologia-lexicologia.html','Linguística Aplicada ao Ensino de Espanhol I':'linguistica-aplicada-1.html','Libras':'libras.html'};
+const DOCS=[["Documentos do curso", [["Projeto Pedagógico do Curso (PPC)", "Versão vigente, aprovada pelo Conselho Superior", ""], ["Edital 47/2026 (Seleção 2027/1)", "Processo seletivo, cronograma e requisitos de matrícula", ""], ["Resolução 28/2026 do Conselho Superior", "Aprova o PPC do curso, em 20/10/2026", ""], ["Orientações de ingresso e aproveitamento", "Para o Registro Acadêmico e as comissões", ""], ["Calendário acadêmico 2027", "Cursos superiores do Campus Brasília", ""]]], ["Formação de professores e currículo", [["Resolução CNE/CP nº 4/2024", "Diretrizes da formação inicial de professores e da segunda licenciatura", "https://www.in.gov.br/en/web/dou/-/resolucao-cne/cp-n-4-de-29-de-maio-de-2024-563084558"], ["Resolução CNE/CES nº 7/2018", "Diretrizes para a extensão na educação superior", "https://normativasconselhos.mec.gov.br/normativa/pdf/CNE_RES_CNECESN72018.pdf"], ["Resolução CNE/CEB nº 4/2010", "Diretrizes gerais da Educação Básica", "http://portal.mec.gov.br/dmdocuments/rceb004_10.pdf"], ["Resolução CNE/CEB nº 5/2025", "Diretrizes citadas no PPC", ""], ["Base Nacional Comum Curricular", "BNCC, 2018", "http://basenacionalcomum.mec.gov.br"]]], ["Leis e decretos", [["Lei nº 9.394/1996", "Diretrizes e bases da educação nacional (LDB)", "https://www.planalto.gov.br/ccivil_03/leis/l9394.htm"], ["Lei nº 11.892/2008", "Rede Federal e Institutos Federais", "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11892.htm"], ["Lei nº 13.005/2014", "Plano Nacional de Educação 2014 a 2024", "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13005.htm"], ["Lei nº 15.388/2026", "Novo Plano Nacional de Educação", ""], ["Lei nº 10.861/2004", "Sistema Nacional de Avaliação da Educação Superior (SINAES)", "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l10.861.htm"], ["Lei nº 10.436/2002", "Língua Brasileira de Sinais", "https://www.planalto.gov.br/ccivil_03/leis/2002/l10436.htm"], ["Decreto nº 5.626/2005", "Regulamenta a Lei de Libras", "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/decreto/d5626.htm"], ["Lei nº 13.146/2015", "Lei Brasileira de Inclusão", "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm"], ["Decreto nº 5.296/2004", "Acessibilidade", "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/decreto/d5296.htm"], ["Lei nº 11.161/2005", "Ensino da língua espanhola, revogada pela Lei nº 13.415/2017", "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11161.htm"], ["Lei nº 13.415/2017", "Altera a LDB e o ensino médio", "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13415.htm"]]], ["Educação a distância", [["Decreto nº 12.456/2025", "Oferta de EaD em cursos de graduação", "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12456.htm"], ["Decreto nº 9.235/2017", "Regulação, supervisão e avaliação da educação superior", "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/decreto/d9235.htm"], ["Portaria MEC nº 381/2025", "Regras de transição do Decreto nº 12.456", "https://www.gov.br/mec/pt-br/cne/2025/maio-2025/portaria-mec-no-381-de-20-de-maio-de-2025.pdf"], ["Portaria MEC nº 506/2025", "Duração mínima e avaliação presencial", "https://deg.unb.br/wp-content/uploads/portaria_mec_506_2025.pdf"], ["Resolução nº 32/2019 RIFB/IFB", "Diretrizes da EaD no IFB", "https://www.ifb.edu.br/institucional/19574"], ["Portaria 10/2025 RIFB/IFB", "Ambientes virtuais e salas do NEaD", "https://ifb.edu.br/attachments/article/41881/Portaria%20-%20AVA%20IFB.pdf"]]], ["Normas do IFB para a graduação", [["Resolução nº 27/2016 CS/IFB", "Organização didático-pedagógica dos cursos de graduação", "https://www.ifb.edu.br/attachments/article/10765/RESOLU%C3%87%C3%83O%20n%C2%BA%20027-2016_%20ALTERA%20ODP_CEPE%20(2).pdf"], ["Resolução nº 19/2022 CS/IFB", "Altera a organização didático-pedagógica, com aproveitamento e reconhecimento de saberes", ""], ["Resolução nº 15/2022 CS/IFB", "Curricularização da extensão na graduação", "https://www.ifb.edu.br/attachments/article/6096/Resolu%C3%A7%C3%A3o%2015.2022%20CS.%20RIFB.IFBras%C3%ADlia%20Curriculariza%C3%A7%C3%A3o%20da%20Extens%C3%A3o%20nos%20Cursos%20de%20Gradua%C3%A7%C3%A3o.pdf"], ["Resolução nº 42/2020 CS/IFB", "Normas gerais das ações de extensão", "https://ifb.edu.br/attachments/article/22990/Resolu%C3%A7%C3%A3o%C2%A0n%C2%BA%C2%A0%2042-2020%C2%A0%20-%C2%A0Aprova%20o%20Regulamento%20das%20Normas%20Gerais%20e%20as%20Diretrizes%20Conceituais%20para%20as%20a%C3%A7%C3%B5es%20de%20extens%C3%A3o.pdf"], ["Resolução nº 47/2020 CS/IFB", "Pesquisa e inovação no IFB", ""], ["Portaria 13/2021 RIFB/IFB", "Diretrizes do TCC nas licenciaturas", "https://www.ifb.edu.br/attachments/article/3285/Portaria%20n%C2%BA%2013.2021%20-%20Regulamenta%20as%20diretrizes%20acad%C3%AAmicas%20para%20elabora%C3%A7%C3%A3o%20do%20TCC%20no%20%C3%A2mbito%20dos%20cursos%20de%20Licenciatura%20do%20IFB..pdf"], ["Plano de Desenvolvimento Institucional 2024 a 2030", "PDI do IFB", "https://www.ifb.edu.br/institucional/pdi"]]], ["Coordenação, colegiado e carga docente", [["Normas da Coordenação de Curso, do Colegiado e do NDE", "Resolução do Conselho Superior do IFB", "https://www.ifb.edu.br/attachments/4578_005_Estabelece%20o%20Regulamento%20para%20Coordena%C3%A7%C3%A3o%20de%20Curso,%20Colegiado%20de%20Curso%20e%20Nucleo%20Docente%20Estruturante.pdf"], ["Resolução CONAES nº 1/2010", "Núcleo Docente Estruturante", "https://deg.unb.br/wp-content/uploads/resolucao_conaes_1_2010_nucleo_docente.pdf"], ["Resolução nº 31/2019 RIFB/IFB", "Distribuição da carga horária semanal docente, por regime e atividades", "https://www.ifb.edu.br/attachments/article/19574/RESOLU%C3%87%C3%83O%2031_2019%20-%20RIFB_IFB%20-%20Regulamento%20da%20distribui%C3%A7%C3%A3o%20da%20carga%20hor%C3%A1ria%20semanal%20de%20trabalho%20de%20docentes1.pdf"]]], ["Referenciais de língua espanhola", [["Marco Común Europeo de Referencia", "Instituto Cervantes", "https://cvc.cervantes.es/ensenanza/biblioteca_ele/marco/cvc_mer.pdf"], ["Plan Curricular del Instituto Cervantes", "Niveles de referencia para el español", "https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/"]]]];
+const pg=n=>PAG[n]||null;
+const lk=n=>pg(n)?'<a href="'+pg(n)+'">'+n+'</a>':n;
+const SKIP=['Orientações de ingresso','Calendário acadêmico','Resolução CNE/CEB','Lei nº 15.388','Resolução nº 19/2022','Resolução nº 47/2020'];
+/* ---------- documentos ---------- */
+const KEEP={'Documentos do curso':['Projeto Pedagógico','Resolução 28/2026'],'Formação de professores e currículo':['Resolução CNE/CP','Base Nacional'],'Leis e decretos':['Lei nº 9.394','Lei nº 10.436','Decreto nº 5.626','Lei nº 13.146'],'Educação a distância':['Resolução nº 32/2019'],'Normas do IFB para a graduação':['Resolução nº 27/2016','Resolução nº 15/2022','Resolução nº 42/2020','Portaria 13/2021'],'Referenciais de língua espanhola':['Marco','Plan Curricular']};
+const PRIV=['Projeto Pedagógico','Resolução 28/2026'];
+const DOCSA=Object.keys(KEEP).map(g=>[g,DOCS.find(x=>x[0]==g)[1].filter(d=>KEEP[g].some(p=>d[0].startsWith(p))).map(d=>PRIV.some(p=>d[0].startsWith(p))?[d[0],d[1],'']:d)]);
+DOCSA[0][1].unshift(['Edital 47/2026 (Seleção 2027/1)','Processo seletivo, cronograma e requisitos de matrícula','https://www.ifb.edu.br/attachments/article/49182/Edital%2047.2026_Segunda%20Licenciatura%20em%20Letras%20-%20Espanhol%20_%20Sele%C3%A7%C3%A3o%202027-1.pdf']);
+DOCSA.forEach(([t,items])=>{$('#docs').append(Object.assign(el('div','<h3>'+t+'</h3><div>'+items.map(([n,d,u])=>'<div class="doc"><div><b>'+n+'</b><p class="small">'+d+'</p></div>'+(u?'<a href="'+u+'" target="_blank" rel="noopener">Abrir</a>':'<span class="tag a">Com a coordenação</span>')+'</div>').join('')+'</div>'),{className:'card'}))});
+
+/* ---------- navegação ---------- */
+const VIEWS=['inicio','passos','ambientacao','avisos','semestre','calendario','matriz','docentes','requerimentos','documentos','contatos'];
+function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'inicio';
+ VIEWS.forEach(n=>$('#v-'+n).classList.toggle('on',n===v));
+ document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+/* ---------- calendário ---------- */
+const inR=(s,a,b)=>s>=a&&s<=(b||a);
+const evOf=s=>EV.filter(e=>inR(s,e.d,e.e));
+const blocoOf=s=>inR(s,B1[0],B1[1])?1:inR(s,B2[0],B2[1])?2:0;
+const today=new Date();
+let cur=new Date(2027,1,1), sel='2027-02-01';
+if(iso(today)>='2027-01-01'&&iso(today)<='2027-06-30'){cur=new Date(today.getFullYear(),today.getMonth(),1);sel=iso(today)}
+function drawCal(){
+ $('#mes').textContent=cur.toLocaleDateString('pt-BR',{month:'long',year:'numeric'}).replace(/^./,c=>c.toUpperCase());
+ const box=$('#days');box.innerHTML='';
+ 'DSTQQSS'.split('').forEach(w=>box.append(el('div',w)));
+ [...box.children].forEach(c=>c.className='w');
+ for(let i=0;i<new Date(cur.getFullYear(),cur.getMonth(),1).getDay();i++)box.append(el('div',''));
+ const n=new Date(cur.getFullYear(),cur.getMonth()+1,0).getDate();
+ for(let k=1;k<=n;k++){const s=iso(new Date(cur.getFullYear(),cur.getMonth(),k)),ev=evOf(s),b=blocoOf(s);
+  const btn=el('button',k+(ev.length?'<i></i>':''));btn.className='d'+(ev.some(e=>e.h)?' h':b?' b'+b:'')+(s===sel?' sel':'');
+  btn.setAttribute('aria-label',k+' '+$('#mes').textContent+(ev.length?', '+ev.map(e=>e.t).join(', '):''));
+  btn.onclick=()=>{sel=s;drawCal()};box.append(btn)}
+ drawDay()}
+function drawDay(){const d=new Date(sel+'T12:00'),ev=evOf(sel),b=blocoOf(sel),c=$('#diaC');
+ $('#diaT').textContent=WD[d.getDay()]+', '+fmt(sel)+'/'+sel.slice(0,4);c.innerHTML='';
+ ev.forEach(e=>c.append(el('div','<span class="tag '+(e.h?'r':'a')+'">'+(e.h?'Feriado':'Evento')+'</span> <b>'+e.t+'</b>'+(e.x?'<p class="small">'+e.x+'</p>':''))));
+ let aula='';
+ if(ev.some(e=>e.h))aula='Sem aula neste dia. A reposição será combinada com o docente.';
+ else if(b&&(EXC[sel]||GRADE[b][d.getDay()])){const [n,p]=(EXC[sel]||GRADE[b][d.getDay()]).split('|');aula='<span class="tag">Bloco '+b+'</span> <b>'+n+'</b>'+(p?'<p class="small">'+NM(p)+', das 19h às 22h, '+LOCAL+'</p>':'<p class="small">Videoaulas e atividades assíncronas</p>')}
+ else if(b)aula='Sem aula presencial neste dia.';
+ if(aula)c.append(el('div',aula));
+ if(!c.children.length)c.append(el('p','<span class="small">Nenhum evento neste dia.</span>'))}
+$('#prev').onclick=()=>{cur=new Date(cur.getFullYear(),cur.getMonth()-1,1);drawCal()};
+$('#next').onclick=()=>{cur=new Date(cur.getFullYear(),cur.getMonth()+1,1);drawCal()};
+function goto(s){sel=s;cur=new Date(+s.slice(0,4),+s.slice(5,7)-1,1);location.hash='calendario';drawCal()}
+function evList(box,list){list.forEach(e=>{const li=el('li','<time>'+fmt(e.d)+(e.e?' a '+fmt(e.e):'')+'</time>');li.className='ev';
+ const b=el('button',e.t+(e.h?' <span class="tag r">Feriado</span>':''));b.onclick=()=>goto(e.d);li.append(b);box.append(li)})}
+evList($('#marcos'),EV);
+const t0=iso(today);evList($('#prox'),(EV.filter(e=>(e.e||e.d)>=t0&&!e.h).slice(0,4)));
+/* ---------- agora, busca e exportação ---------- */
+(function(){
+ const box=$('#agora'),t=iso(today),I0='2027-01-27',I1='2027-06-23';
+ const dias=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
+ if(t<I0){box.hidden=false;box.innerHTML='<h3>Agora</h3><p>Faltam '+dias(t,I0)+' dias para o início do semestre 1/2027, em '+fmt(I0)+'.</p>'}
+ else if(t<=I1){const b=blocoOf(t),d=new Date(t+'T12:00').getDay(),g=b&&GRADE[b][d]?GRADE[b][d].split('|'):null;
+  const ini=b?(b==1?B1[0]:B2[0]):I0,sem=Math.floor(dias(ini,t)/7)+1,ev=evOf(t).filter(e=>!e.h);
+  let h='<h3>Agora</h3><p>'+(b?'Estamos no bloco '+b+', semana '+sem+'.':'Semestre 1/2027 em andamento, entre blocos.')+'</p>';
+  if(g)h+='<p>Hoje, '+g[0]+(g[1]?' com '+NM(g[1])+', das 19h às 22h':', atividades assíncronas no NEaD')+'.</p>';
+  if(ev.length)h+='<p class="small">'+ev.map(e=>e.t).join(' e ')+'</p>';
+  box.hidden=false;box.innerHTML=h}
+ const idx=[];
+ EV.forEach(e=>idx.push({t:e.t+' ('+fmt(e.d)+(e.e?' a '+fmt(e.e):'')+')',k:'Calendário',f:()=>goto(e.d)}));
+ [1,2,3].forEach(k=>SEM[k].forEach(r=>idx.push({t:r[0],k:'Disciplina',h:pg(r[0])||'#semestre'})));
+ Object.values(DOC).forEach(n=>idx.push({t:n,k:'Docente',h:'#docentes'}));
+ DOCSA.forEach(g=>g[1].forEach(d=>idx.push({t:d[0]+' '+d[1],k:g[0],h:d[2]||'#documentos'})));
+ const norm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ $('#busca').addEventListener('input',function(){const q=norm(this.value.trim()),ul=$('#achados');ul.innerHTML='';if(q.length<2)return;
+  const r=idx.filter(i=>norm(i.t).includes(q)).slice(0,12);
+  if(!r.length){ul.append(el('li','<span class="small">Nada encontrado.</span>'));return}
+  r.forEach(i=>{const li=el('li','');li.className='ev';const a=el(i.f?'button':'a',i.t+' <span class="tag">'+i.k+'</span>');
+   if(i.f)a.onclick=i.f;else{a.href=i.h;if(/^http/.test(i.h)){a.target='_blank';a.rel='noopener'}}li.append(a);ul.append(li)})});
+ $('#ics').onclick=function(){
+  const d8=s=>s.replace(/-/g,''),esc=x=>String(x||'').replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n');
+  const next=s=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+1);return iso(d)};
+  let o=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Segunda Licenciatura Letras Espanhol IFB//PT-BR','CALSCALE:GREGORIAN','X-WR-CALNAME:Segunda Licenciatura Letras Espanhol'];
+  EV.forEach((e,i)=>{o.push('BEGIN:VEVENT','UID:ev'+i+'-'+d8(e.d)+'@segunda-licenciatura-espanhol','DTSTAMP:20261122T000000Z','DTSTART;VALUE=DATE:'+d8(e.d),'DTEND;VALUE=DATE:'+d8(next(e.e||e.d)),'SUMMARY:'+esc(e.t),e.x?'DESCRIPTION:'+esc(e.x):null,'END:VEVENT')});
+  o.push('END:VCALENDAR');
+  const blob=new Blob([o.filter(Boolean).join('\r\n')],{type:'text/calendar;charset=utf-8'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='segunda-licenciatura-espanhol-2027.ics';document.body.append(a);a.click();a.remove()}
+})();
+/* ---------- semestre, matriz, docentes ---------- */
+function seg(box,items,cur,fn){box.innerHTML='';items.forEach(([v,l])=>{const b=el('button',l);b.setAttribute('aria-pressed',v==cur);b.onclick=()=>fn(v);box.append(b)})}
+const info=r=>({wk:Math.ceil(r[1]/20),nu:r[0].includes('Extensão')?'III':r[0].includes('Estágio')?'IV':'II',st:/^(Língua Espanhola|Estágio)/.test(r[0])?' *':''});
+function drawMatriz(){let h='<tr><th>Componente</th><th>Carga total</th><th>Presencial</th><th>EaD</th><th>Horas semanais</th><th>Núcleo</th></tr>',T=[0,0];
+ [1,2,3].forEach(k=>{let c=0,e=0,w=0;h+='<tr><td colspan="6" style="background:var(--primary-soft)"><b>'+k+'º semestre, '+SL[k]+'</b></td></tr>';
+  SEM[k].forEach(r=>{const i=info(r);c+=r[1];e+=r[2];w+=i.wk;h+='<tr><td>'+lk(r[0])+i.st+'</td><td class="n">'+r[1]+'h</td><td class="n">'+(r[1]-r[2])+'h</td><td class="n">'+r[2]+'h</td><td class="n">'+i.wk+'h</td><td>'+i.nu+'</td></tr>'});
+  h+='<tr><td><b>Subtotal</b></td><td class="n"><b>'+c+'h</b></td><td class="n"><b>'+(c-e)+'h</b></td><td class="n"><b>'+e+'h</b></td><td class="n"><b>'+w+'h</b></td><td></td></tr>';T[0]+=c;T[1]+=e});
+ const bg='style="background:var(--accent-soft)"';
+ h+='<tr><td '+bg+'><b>Total do curso</b></td><td class="n" '+bg+'><b>'+T[0].toLocaleString('pt-BR')+'h</b></td><td class="n" '+bg+'><b>'+(T[0]-T[1])+'h</b></td><td class="n" '+bg+'><b>'+T[1]+'h</b></td><td '+bg+'></td><td '+bg+'></td></tr>';
+ $('#matriz').innerHTML=h}
+function drawS1(){$('#s1').innerHTML='<tr><th>Componente</th><th>Docente</th><th>Período</th><th>Dia</th><th>Carga</th><th>EaD</th></tr>'+
+ SEM[1].map(r=>'<tr><td><b>'+lk(r[0])+'</b></td><td>'+DOC[r[3]]+'</td><td>'+r[4]+'</td><td>'+r[5]+'</td><td class="n">'+r[1]+'h</td><td class="n">'+(r[2]?r[2]+'h':'Presencial')+'</td></tr>').join('')}
+function drawBloco(b){seg($('#blocoSeg'),[[1,'Bloco 1, de 01/02 a 09/04'],[2,'Bloco 2, de 12/04 a 18/06']],b,drawBloco);
+ $('#horario').innerHTML='<tr><th>Dia</th><th>Disciplina</th><th>Docente</th></tr>'+[1,2,3,4,5,6].map(d=>{const [n,p]=GRADE[b][d].split('|');
+  return '<tr><td><b>'+WD[d]+'</b></td><td>'+(n||'<span class="small">Sem aula presencial</span>')+'</td><td>'+(p?NM(p):(n?'A distância, no NEaD':''))+'</td></tr>'}).join('')}
+function drawDocentes(){const box=$('#docCards');
+ Object.entries(DOC).forEach(([k,nome])=>{
+  const ini=nome.split(' ').filter((_,i,a)=>i==0||i==a.length-1).map(w=>w[0]).join('');
+  const ds=[1,2,3].flatMap(s=>SEM[s].filter(r=>r[3]==k).map(r=>'<tr><td>'+lk(r[0])+'</td><td>'+SL[s]+'</td><td>'+(s==1?r[5]:'A definir')+'</td></tr>')).join('');
+  const at=k=='V'?'Quinta, das 18h às 19h':'Será informado pelo docente';
+  const EM={V:'vanessa.silva@ifb.edu.br',E:'eduardo.reboucas@ifb.edu.br',S:'suellen.magalhaes@ifb.edu.br',C:'carla.eloy@ifb.edu.br',N:'nubia.mendes@ifb.edu.br'};
+  box.append(Object.assign(el('div','<div class="row"><div class="avatar">'+ini+'</div><div><h3>'+nome+'</h3><p class="small">'+(k=='V'?'Coordenadora do curso':k=='N'?'Docente de Libras':'Docente da área de Espanhol')+'</p></div></div><div class="doc"><b>E-mail</b><a href="mailto:'+EM[k]+'">'+EM[k]+'</a></div><div class="doc"><b>Atendimento aos estudantes</b><span>'+at+'</span></div><div class="scroll"><table><tr><th>Disciplina</th><th>Semestre</th><th>Dia</th></tr>'+ds+'</table></div>'),{className:'card'}))})}
+const AVISOS=[/* {d:'2027-01-20',t:'Título do aviso',x:'Texto do aviso',p:'Língua Espanhola I (opcional, senão vale para todas as turmas)',l:'https://endereço (opcional)'} */];
+const NEAD={/* 'Língua Espanhola I':'https://endereço da sala' */};
+const WDS=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const avDia=s=>AVISOS.filter(a=>a.d===s);
+const avTodos=()=>[...AVISOS].sort((a,b)=>b.d.localeCompare(a.d));
+const avDt=d=>WDS[new Date(d+'T12:00').getDay()]+', '+fmt(d)+'/'+d.slice(0,4);
+function avHtml(a,on){return '<div class="aviso'+(on?' on':'')+'"><div><span class="tag a">'+avDt(a.d)+'</span> <span class="tag">'+esc(a.p||'Todas as turmas')+'</span></div><b>'+esc(a.t)+'</b>'+(a.x?'<p>'+esc(a.x)+'</p>':'')+(a.l?'<a href="'+esc(a.l)+'" target="_blank" rel="noopener">Abrir</a>':'')+'</div>'}
+let aCur=new Date(today.getFullYear(),today.getMonth(),1), aSel=null;
+if(AVISOS.length){const u=avTodos()[0].d;aCur=new Date(+u.slice(0,4),+u.slice(5,7)-1,1)}
+function drawAv(){
+ $('#ames').textContent=aCur.toLocaleDateString('pt-BR',{month:'long',year:'numeric'}).replace(/^./,c=>c.toUpperCase());
+ const box=$('#adays');box.innerHTML='';
+ 'DSTQQSS'.split('').forEach(w=>box.append(el('div',w)));
+ [...box.children].forEach(c=>c.className='w');
+ for(let i=0;i<new Date(aCur.getFullYear(),aCur.getMonth(),1).getDay();i++)box.append(el('div',''));
+ const n=new Date(aCur.getFullYear(),aCur.getMonth()+1,0).getDate(),hj=iso(today);
+ for(let k=1;k<=n;k++){const s=iso(new Date(aCur.getFullYear(),aCur.getMonth(),k)),av=avDia(s),fer=evOf(s).some(e=>e.h);
+  const btn=el('button',k+(av.length?'<i></i>':''));btn.className='d'+(av.length?' av':fer?' h':'')+(s===aSel?' sel':'')+(s===hj?' hoje':'');
+  btn.setAttribute('aria-label',k+' '+$('#ames').textContent+(av.length?', '+av.length+(av.length>1?' avisos':' aviso'):'')+(fer?', feriado':''));
+  btn.onclick=()=>{aSel=(aSel===s?null:s);drawAv()};box.append(btn)}
+ const L=$('#avLista'),it=aSel?avDia(aSel):avTodos();
+ let h='<h3>'+(aSel?'Avisos de '+avDt(aSel):'Avisos')+'</h3>';
+ if(aSel)h+='<div class="seg"><button id="avTodosBtn" type="button">Ver todos os avisos</button></div>';
+ h+=it.length?it.map(a=>avHtml(a,aSel&&a.d===aSel)).join(''):'<p class="small">'+(aSel?'Nenhum aviso neste dia.':'Nenhum aviso por enquanto. Os avisos da coordenação aparecem aqui.')+'</p>';
+ L.innerHTML=h;const bt=$('#avTodosBtn');if(bt)bt.onclick=()=>{aSel=null;drawAv()};
+ const c=$('#avInicio'),rs=avTodos();if(rs.length){c.hidden=false;c.innerHTML='<h3>Avisos</h3>'+rs.slice(0,3).map(a=>avHtml(a)).join('')+'<a href="#avisos">Ver o calendário de avisos</a>'}}
+$('#aprev').onclick=()=>{aCur=new Date(aCur.getFullYear(),aCur.getMonth()-1,1);drawAv()};
+$('#anext').onclick=()=>{aCur=new Date(aCur.getFullYear(),aCur.getMonth()+1,1);drawAv()};
+const MAT={"Língua Espanhola I": "https://drive.google.com/drive/folders/1GzPYsefODZ5CuPZAgkECtdbQDTxu15xh", "Fonética e Fonologia do Espanhol": "https://drive.google.com/drive/folders/1GQHF1DQugZFZOql8Z2nNfByKhCCTewFC", "Morfologia e Lexicologia do Espanhol": "https://drive.google.com/drive/folders/1D2FTDDTtSBVhuJMGbalKPXUQgVs6yiku", "Linguística Aplicada ao Ensino de Espanhol I": "https://drive.google.com/drive/folders/15vbiRYIwNP1nFejH8c3bxQiMl1n9_UTi", "Libras": "https://drive.google.com/drive/folders/1Q1x4V_8tPPXMSGAG3lODhzm-TV2AhJlN", "Atividades de Extensão I": "https://drive.google.com/drive/folders/1RS9AxCsrZ2XzuZXq9kfrINWvkcqYRovP", "Estágio Supervisionado I": "https://drive.google.com/drive/folders/1O1I9TBT33TFocPHJSD_9j5CxyrWeemX-"};
+function drawMat(){$('#mat').innerHTML='<tr><th>Disciplina</th><th>Pasta</th></tr>'+SEM[1].map(r=>'<tr><td><b>'+lk(r[0])+'</b></td><td>'+(MAT[r[0]]?'<a href="'+MAT[r[0]]+'" target="_blank" rel="noopener">Abrir a pasta</a>':'<span class="tag a">Em breve</span>')+'</td></tr>').join('')}
+function drawNead(){$('#nead').innerHTML='<tr><th>Disciplina</th><th>A distância</th><th>Sala</th></tr>'+SEM[1].filter(r=>r[2]>0).map(r=>'<tr><td><b>'+lk(r[0])+'</b></td><td class="n">'+r[2]+'h</td><td>'+(NEAD[r[0]]?'<a href="'+esc(NEAD[r[0]])+'" target="_blank" rel="noopener">Abrir sala</a>':'<span class="tag a">Em breve</span>')+'</td></tr>').join('')}
+const PASSOS=[
+ ['2026-11-23','2027-01-03','Inscrição','Formulário on-line e documentação de reserva de vagas, de 23/11/2026 a 03/01/2027.'],
+ ['2027-01-12','2027-01-13','Sorteio','Sorteio eletrônico em 12/01, às 15h, no Registro Acadêmico e aberto ao público. Resultado e convocação em 13/01.'],
+ ['2027-01-15','2027-01-25','Matrícula','Primeira chamada on-line em 15 e 18/01. Demais chamadas, se necessário, a partir de 20/01.'],
+ ['2027-01-27','2027-01-29','Semana de Ambientação','De 27 a 29/01, das 19h às 22h, com apresentação do curso, visita aos setores e orientação sobre NEaD e SUAP.'],
+ ['2027-02-01','2027-02-05','Início das aulas e requerimentos','Aulas do bloco 1 a partir de 1º/02. Pedidos de aproveitamento, proficiência, Libras e redução do estágio analisados de 1º a 5/02.']];
+const FAQ=[
+ ['Quem pode se inscrever?','Quem tem licenciatura concluída na área de Linguagens. São 40 vagas anuais no turno noturno, com seleção por sorteio.'],
+ ['Quando e onde são as aulas?','No turno noturno, das 19h às 22h, de segunda a sexta, no LABLIN (Bloco B, Sala 14.1). Aos sábados, as atividades a distância ficam no NEaD. As aulas do bloco 1 começam em 1º de fevereiro.'],
+ ['Quanto do curso é a distância?','São 440 das 1.200 horas, desenvolvidas no NEaD. As disciplinas teóricas têm metade da carga presencial e metade a distância. Estágio e extensão são presenciais.'],
+ ['Posso aproveitar disciplinas que já cursei?','Pode pedir o aproveitamento de até 480 horas, com pelo menos 75% de equivalência em carga horária e conteúdo. O total aproveitado não passa de 40% do curso. Leve histórico, matriz do curso de origem e ementas. Veja a aba Requerimentos.'],
+ ['Tenho certificado de proficiência em espanhol.','Certificados internacionais válidos, como DELE, SIELE e CELU, podem dispensar níveis de Língua Espanhola, conforme o nível obtido.'],
+ ['Já cursei Libras. Preciso cursar de novo?','Pode pedir a dispensa com o histórico e a ementa. Sem comprovação, a disciplina é cursada no IFB.'],
+ ['Trabalho como professor. Posso reduzir o estágio?','Quem comprova exercício no magistério pode pedir a redução de 100 horas, que incide sobre o Estágio Supervisionado I.'],
+ ['Onde ficam os textos e as leituras?','Na página de cada disciplina, no card Materiais de aula e leituras obrigatórias, e na aba Semestre 1/2027.'],
+ ['Como acompanho as novidades?','Pela aba Avisos, que reúne todos os avisos da coordenação em um calendário.'],
+ ['Como falo com a coordenação?','Pelo e-mail vanessa.silva@ifb.edu.br ou presencialmente, na sala da coordenação do LABLIN (Bloco B, Sala 14), às segundas e terças das 19h às 22h e às quintas das 16h às 18h.']];
+function drawPassos(){const t=iso(today);let at=PASSOS.findIndex(p=>t<=p[1]);
+ $('#passos').innerHTML=PASSOS.map((p,i)=>'<div'+(i===at?' class="now"':'')+'><b>'+p[2]+'</b>'+p[3]+(i===at?'<small>Etapa em andamento</small>':'')+'</div>').join('');
+ $('#faq').innerHTML=FAQ.map(q=>'<details class="q"><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>').join('')}
+const SHEET_ID='1JzwYUIVyhJhsIlWRgjR7RTG9hq85gUvU9MUHMDlhGFk';
+function csv(t){const r=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);r.push(row);row=[];f=''}else f+=c}if(f!==''||row.length){row.push(f);r.push(row)}return r}
+const aba=async n=>{const r=await fetch('https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv&sheet='+encodeURIComponent(n));if(!r.ok)throw 0;const t=await r.text();if(/^\s*</.test(t))throw 0;return csv(t)};
+const dIso=s=>{s=String(s||'').trim();let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);return m?m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0'):''};
+const okLink=u=>/^https?:\/\//i.test(u||'')?u:'';
+async function daPlanilha(){
+ try{const a=await aba('Avisos'),h=a[0].map(x=>x.trim().toLowerCase()),ix=k=>h.indexOf(k);
+  if(ix('data')>-1&&ix('titulo')>-1){
+   const novos=a.slice(1).map(r=>({d:dIso(r[ix('data')]),t:(r[ix('titulo')]||'').trim(),x:(r[ix('texto')]||'').trim(),p:(r[ix('disciplina')]||'').trim(),l:okLink((r[ix('link')]||'').trim())})).filter(o=>o.d&&o.t);
+   AVISOS.length=0;AVISOS.push(...novos);
+   if(AVISOS.length){const u=avTodos()[0].d;aCur=new Date(+u.slice(0,4),+u.slice(5,7)-1,1)}
+   aSel=null;drawAv()}}catch(e){}
+ try{const a=await aba('Salas NEaD');a.slice(1).forEach(r=>{const l=okLink((r[1]||'').trim());if(r[0]&&l)NEAD[r[0].trim()]=l});drawNead()}catch(e){}
+}
+drawCal();drawMatriz();drawS1();drawBloco(1);drawDocentes();drawAv();drawNead();drawMat();drawPassos();route();
+daPlanilha();
+</script>
+</body>
+</html>
