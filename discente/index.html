@@ -443,8 +443,9 @@ function drawDocentes(){const box=$('#docCards');
   const ini=nome.split(' ').filter((_,i,a)=>i==0||i==a.length-1).map(w=>w[0]).join('');
   const ds=[1,2,3].flatMap(s=>SEM[s].filter(r=>r[3]==k).map(r=>'<tr><td>'+lk(r[0])+'</td><td>'+SL[s]+'</td><td>'+(s==1?r[5]:'A definir')+'</td></tr>')).join('');
   const at=k=='V'?'Quinta, das 18h às 19h':'Será informado pelo docente';
+  const LATTES={V:'',E:'',S:'',C:'',N:''};
   const EM={V:'vanessa.silva@ifb.edu.br',E:'eduardo.reboucas@ifb.edu.br',S:'suellen.magalhaes@ifb.edu.br',C:'carla.eloy@ifb.edu.br',N:'nubia.mendes@ifb.edu.br'};
-  box.append(Object.assign(el('div','<div class="row"><div class="avatar">'+ini+'</div><div><h3>'+nome+'</h3><p class="small">'+(k=='V'?'Coordenadora do curso':k=='N'?'Docente de Libras':'Docente da área de Espanhol')+'</p></div></div><div class="doc"><b>E-mail</b><a href="mailto:'+EM[k]+'">'+EM[k]+'</a></div><div class="doc"><b>Atendimento aos estudantes</b><span>'+at+'</span></div><div class="scroll"><table><tr><th>Disciplina</th><th>Semestre</th><th>Dia</th></tr>'+ds+'</table></div>'),{className:'card'}))})}
+  box.append(Object.assign(el('div','<div class="row"><div class="avatar">'+ini+'</div><div><h3>'+nome+'</h3><p class="small">'+(k=='V'?'Coordenadora do curso':k=='N'?'Docente de Libras':'Docente da área de Espanhol')+'</p></div></div><div class="doc"><b>E-mail</b><a href="mailto:'+EM[k]+'">'+EM[k]+'</a></div>'+(LATTES[k]?'<div class="doc"><b>Currículo Lattes</b><a href="'+LATTES[k]+'" target="_blank" rel="noopener">Abrir</a></div>':'<div class="doc"><b>Currículo Lattes</b><span>A incluir</span></div>')+'<div class="doc"><b>Atendimento aos estudantes</b><span>'+at+'</span></div><div class="scroll"><table><tr><th>Disciplina</th><th>Semestre</th><th>Dia</th></tr>'+ds+'</table></div>'),{className:'card'}))})}
 const AVISOS=[/* {d:'2027-01-20',t:'Título do aviso',x:'Texto do aviso',p:'Língua Espanhola I (opcional, senão vale para todas as turmas)',l:'https://endereço (opcional)'} */];
 const NEAD={/* 'Língua Espanhola I':'https://endereço da sala' */};
 const WDS=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
