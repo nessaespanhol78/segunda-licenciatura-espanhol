@@ -95,6 +95,11 @@ footer{max-width:1080px;margin:0 auto;padding:0 16px 32px;font-size:14px;color:v
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .drvs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.drv{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;text-decoration:none}.drv:hover{border-color:var(--primary)}
 #v-ambientacao .doc{justify-content:flex-start;gap:14px}#v-ambientacao .doc b{min-width:54px}.ifb{background:#fff;border-radius:10px;padding:5px 10px;display:flex;align-items:center;margin-left:auto}.ifb img{height:34px;width:auto;display:block}@media(max-width:560px){.bar{gap:10px 12px}.brand b{font-size:16px}.brand span{letter-spacing:1px}.brand svg{width:36px;height:36px}.ifb img{height:22px}.ifb{padding:4px 8px;margin-left:auto}}</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#144225">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Espaço docente">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 </head>
 <body>
 <header><div class="bar">
@@ -465,5 +470,6 @@ $('#docs').prepend(Object.assign(el('div','<h3>Portarias do curso</h3><p class="
 
 drawCal();drawMatriz();drawS1();drawMat();drawPend();drawSem(2);drawSem(3);drawBloco(1);drawDoc('V');route();
 </script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',()=>{try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}})}</script>
 </body>
 </html>
