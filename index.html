@@ -94,6 +94,22 @@ footer{max-width:1080px;margin:0 auto;padding:0 16px 32px;font-size:14px;color:v
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .drvs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.drv{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;text-decoration:none}.drv:hover{border-color:var(--primary)}
 #v-ambientacao .doc{justify-content:flex-start;gap:14px}#v-ambientacao .doc b{min-width:54px}.ifb{background:#fff;border-radius:10px;padding:5px 10px;display:flex;align-items:center;margin-left:auto}.ifb img{height:34px;width:auto;display:block}@media(max-width:560px){.bar{gap:10px 12px}.brand b{font-size:16px}.brand span{letter-spacing:1px}.brand svg{width:36px;height:36px}.ifb img{height:22px}.ifb{padding:4px 8px;margin-left:auto}}
+
+/* identidade visual alinhada à prévia aprovada: barra clara, faixa verde e vermelha, ñ em quadrado verde, Open Sans */
+header{background:var(--surface)!important;border-bottom:0!important;box-shadow:none!important}
+header::after{content:"";display:block;height:4px;background:linear-gradient(90deg,#1E7A3A 0 50%,#AA151B 50% 100%)}
+.brand{color:var(--ink)!important}
+.brand svg{background:#1E7A3A!important;color:#fff!important;border-radius:10px;padding:6px;width:42px!important;height:42px!important}
+.brand svg path:last-child{stroke:#fff!important}
+.brand span{color:var(--primary)!important}
+nav a{color:var(--ink)!important}
+nav a:hover{background:var(--primary-soft)!important;color:var(--ink)!important}
+nav a[aria-current="page"]{background:#1E7A3A!important;color:#fff!important}
+.hero{background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-top:4px solid #1E7A3A!important}
+.hero h1,.hero h2{color:var(--ink)}
+.hero .tag{background:var(--primary-soft)!important;color:var(--primary)!important}
+.card{border-top:3px solid #1E7A3A}
+.card:nth-child(even){border-top-color:#AA151B}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#144225">

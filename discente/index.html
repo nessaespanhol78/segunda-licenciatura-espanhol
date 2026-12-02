@@ -130,6 +130,22 @@ h2::after{content:"";position:absolute;left:0;bottom:0;width:60px;height:5px;bor
 .tl .tt{display:block;font-weight:700}.tl .tx{display:block;font-size:15px;color:var(--muted)}
 .tl .ag{display:inline-block;margin-left:8px;font-size:12px;background:var(--accent);color:#14262B;border-radius:999px;padding:1px 9px;text-transform:none;letter-spacing:0}
 .hero h1,h1{white-space:nowrap;font-size:clamp(13px,3.9vw,40px)!important}.hero-t{min-width:0}
+
+/* identidade visual alinhada à prévia aprovada: barra clara, faixa verde e vermelha, ñ em quadrado verde, Open Sans */
+header{background:var(--surface)!important;border-bottom:0!important;box-shadow:none!important}
+header::after{content:"";display:block;height:4px;background:linear-gradient(90deg,#1E7A3A 0 50%,#AA151B 50% 100%)}
+.brand{color:var(--ink)!important}
+.brand svg{background:#1E7A3A!important;color:#fff!important;border-radius:10px;padding:6px;width:42px!important;height:42px!important}
+.brand svg path:last-child{stroke:#fff!important}
+.brand span{color:var(--primary)!important}
+nav a{color:var(--ink)!important}
+nav a:hover{background:var(--primary-soft)!important;color:var(--ink)!important}
+nav a[aria-current="page"]{background:#1E7A3A!important;color:#fff!important}
+.hero{background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-top:4px solid #1E7A3A!important}
+.hero h1,.hero h2{color:var(--ink)}
+.hero .tag{background:var(--primary-soft)!important;color:var(--primary)!important}
+.card{border-top:3px solid #1E7A3A}
+.card:nth-child(even){border-top-color:#AA151B}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#D3E8D8">
