@@ -18,7 +18,7 @@ iframe{flex:1;width:100%;border:0;background:#eee}
 <script>
 (function(){
 var n=(new URLSearchParams(location.search)).get('f')||'';
-var ok=/^Requerimento-[A-Za-z-]+\.pdf$/.test(n);
+var ok=/^(Requerimento|Resultado)-[A-Za-z-]+\.pdf$/.test(n);
 if(!ok){document.getElementById('f').hidden=true;document.getElementById('m').hidden=false;document.getElementById('dl').hidden=true}
 else{document.getElementById('f').src=n+'#view=FitH';var d=document.getElementById('dl');d.href=n;d.setAttribute('download',n)}
 document.getElementById('back').addEventListener('click',function(e){
