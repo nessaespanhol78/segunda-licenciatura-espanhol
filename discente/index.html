@@ -258,7 +258,8 @@ nav a[aria-current="page"]{background:#1E7A3A!important;color:#fff!important}
 <div class="card"><h3>Disciplinas e docentes</h3><div class="scroll"><table id="s1"></table></div>
 <p class="small">As disciplinas teóricas têm metade da carga presencial e metade a distância. Estágio e extensão são presenciais. Na sexta, Libras vai de 05/02 a 19/03 e a Extensão I vai de 02/04 a 18/06.</p></div>
 <div class="card"><h3>Salas no NEaD</h3><div class="scroll"><table id="nead"></table></div>
-<p class="small">Salas das disciplinas com carga a distância. Estágio e extensão são presenciais. Os endereços entram aqui conforme as salas forem criadas.</p></div>
+<p class="small">Salas das disciplinas com carga a distância. Os endereços entram aqui conforme as salas forem criadas. Estágio e extensão têm salas de apoio no card abaixo.</p></div>
+<div class="card"><h3>Salas de apoio de Estágio e Extensão</h3><p>Estágio Supervisionado e Atividades de Extensão são disciplinas 100% presenciais. Ainda assim, cada uma tem uma sala no NEaD, que funciona como espaço de apoio, com orientações, materiais, avisos e entrega de documentos. As aulas e as atividades acontecem presencialmente.</p><div class="scroll"><table id="apoio"></table></div><p class="small">Os endereços entram aqui conforme as salas forem criadas.</p></div>
 <div class="card"><h3>Materiais de aula e leituras obrigatórias</h3><div class="scroll"><table id="mat"></table></div>
 <p class="small">Cada pasta reúne o plano de ensino, os textos, os slides e as leituras obrigatórias da disciplina. O acesso é de leitura.</p></div>
 <div class="card"><h3>Horário semanal</h3>
@@ -503,6 +504,7 @@ $('#aprev').onclick=()=>{aCur=new Date(aCur.getFullYear(),aCur.getMonth()-1,1);d
 $('#anext').onclick=()=>{aCur=new Date(aCur.getFullYear(),aCur.getMonth()+1,1);drawAv()};
 const MAT={"Língua Espanhola I": "https://drive.google.com/drive/folders/1GzPYsefODZ5CuPZAgkECtdbQDTxu15xh", "Fonética e Fonologia do Espanhol": "https://drive.google.com/drive/folders/1GQHF1DQugZFZOql8Z2nNfByKhCCTewFC", "Morfologia e Lexicologia do Espanhol": "https://drive.google.com/drive/folders/1D2FTDDTtSBVhuJMGbalKPXUQgVs6yiku", "Linguística Aplicada ao Ensino de Espanhol I": "https://drive.google.com/drive/folders/15vbiRYIwNP1nFejH8c3bxQiMl1n9_UTi", "Libras": "https://drive.google.com/drive/folders/1Q1x4V_8tPPXMSGAG3lODhzm-TV2AhJlN", "Atividades de Extensão I": "https://drive.google.com/drive/folders/1RS9AxCsrZ2XzuZXq9kfrINWvkcqYRovP", "Estágio Supervisionado I": "https://drive.google.com/drive/folders/1O1I9TBT33TFocPHJSD_9j5CxyrWeemX-"};
 function drawMat(){$('#mat').innerHTML='<tr><th>Disciplina</th><th>Pasta</th></tr>'+SEM[1].map(r=>'<tr><td><b>'+lk(r[0])+'</b></td><td>'+(MAT[r[0]]?'<a href="'+MAT[r[0]]+'" target="_blank" rel="noopener">Abrir a pasta</a>':'<span class="tag a">Em breve</span>')+'</td></tr>').join('')}
+function drawApoio(){$('#apoio').innerHTML='<tr><th>Disciplina</th><th>Sala de apoio</th></tr>'+SEM[1].filter(r=>r[2]==0).map(r=>'<tr><td><b>'+lk(r[0])+'</b></td><td>'+(NEAD[r[0]]?'<a href="'+esc(NEAD[r[0]])+'" target="_blank" rel="noopener">Abrir sala</a>':'<span class="tag a">Em breve</span>')+'</td></tr>').join('')}
 function drawNead(){$('#nead').innerHTML='<tr><th>Disciplina</th><th>A distância</th><th>Sala</th></tr>'+SEM[1].filter(r=>r[2]>0).map(r=>'<tr><td><b>'+lk(r[0])+'</b></td><td class="n">'+r[2]+'h</td><td>'+(NEAD[r[0]]?'<a href="'+esc(NEAD[r[0]])+'" target="_blank" rel="noopener">Abrir sala</a>':'<span class="tag a">Em breve</span>')+'</td></tr>').join('')}
 const PASSOS=[
  ['2026-11-23','2027-01-03','Inscrição','Formulário on-line e documentação de reserva de vagas, de 23/11/2026 a 03/01/2027.'],
@@ -540,9 +542,9 @@ async function daPlanilha(){
    AVISOS.length=0;AVISOS.push(...novos);
    if(AVISOS.length){const u=avTodos()[0].d;aCur=new Date(+u.slice(0,4),+u.slice(5,7)-1,1)}
    aSel=null;drawAv()}}catch(e){}
- try{const a=await aba('Salas NEaD');a.slice(1).forEach(r=>{const l=okLink((r[1]||'').trim());if(r[0]&&l)NEAD[r[0].trim()]=l});drawNead()}catch(e){}
+ try{const a=await aba('Salas NEaD');a.slice(1).forEach(r=>{const l=okLink((r[1]||'').trim());if(r[0]&&l)NEAD[r[0].trim()]=l});drawNead();drawApoio()}catch(e){}
 }
-drawCal();drawMatriz();drawS1();drawBloco(1);drawDocentes();drawAv();drawNead();drawMat();drawPassos();drawTL();route();
+drawCal();drawMatriz();drawS1();drawBloco(1);drawDocentes();drawAv();drawNead();drawApoio();drawMat();drawPassos();drawTL();route();
 daPlanilha();
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',()=>{try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}})}</script>
