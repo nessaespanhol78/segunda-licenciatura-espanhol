@@ -1,4 +1,4 @@
-const CACHE='discente-v50';
+const CACHE='discente-v51';
 const BASE=['./','index.html','manifest.webmanifest','icons/icon-192-v8.png','icons/icon-512-v8.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(BASE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
